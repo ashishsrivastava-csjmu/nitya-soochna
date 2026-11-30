@@ -8,9 +8,10 @@ authors:
     affiliation: "Central Library, Chhatrapati Shahu Ji Maharaj University, Kanpur, India"
     email: library@csjmu.ac.in
 version: 1.0.0
+doi: 10.5281/zenodo.24676047
 date-released: 2026-11-29
 license: AGPL-3.0-or-later
-repository-code: "https://github.com/REPLACE_WITH_YOUR_ACCOUNT/nitya-soochna"
+repository-code: "https://github.com/ashishsrivastava-csjmu/nitya-soochna"
 keywords:
   - news clipping
   - media monitoring
