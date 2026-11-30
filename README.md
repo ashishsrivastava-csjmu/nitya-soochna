@@ -1,5 +1,7 @@
 # नित्य सूचना · Nitya Soochna
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24676047.svg)](https://doi.org/10.5281/zenodo.24676047) [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+
 **An open-source, AI-assisted daily newspaper clipping service for institutions.**
 Built and run at the Central Library, Chhatrapati Shahu Ji Maharaj University, Kanpur (India).
 
@@ -57,7 +59,9 @@ docs/                installation and operations guides
 
 If you use Nitya Soochna in your institution or research, please cite it (see `CITATION.cff`):
 
-> Srivastava, A. K. (2026). *Nitya Soochna: an open-source daily newspaper clipping service for institutions* (Version 1.0.0) [Computer software]. Central Library, CSJM University, Kanpur. https://github.com/REPLACE_WITH_YOUR_ACCOUNT/nitya-soochna
+> Srivastava, A. K. (2026). *Nitya Soochna: an open-source daily newspaper clipping service for institutions* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24676047
+
+Source code: https://github.com/ashishsrivastava-csjmu/nitya-soochna
 
 A paper describing the design and its evaluation is in preparation.
 
