@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Nitya Soochna: an open-source daily newspaper clipping service for institutions"
+type: software
+authors:
+  - family-names: Srivastava
+    given-names: Ashish Kumar
+    affiliation: "Central Library, Chhatrapati Shahu Ji Maharaj University, Kanpur, India"
+    email: library@csjmu.ac.in
+version: 1.0.0
+date-released: 2026-11-29
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/REPLACE_WITH_YOUR_ACCOUNT/nitya-soochna"
+keywords:
+  - news clipping
+  - media monitoring
+  - OCR
+  - Hindi
+  - document layout analysis
+  - academic libraries

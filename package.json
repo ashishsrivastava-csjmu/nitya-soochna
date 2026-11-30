@@ -1,0 +1,20 @@
+{
+  "name": "csjmu-daily-media-report",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Dashboard source for the CSJMU Daily Media Report (Central Library, CSJM University, Kanpur). Runtime is Python only; Node is needed only to rebuild the dashboard.",
+  "scripts": {
+    "build": "bash build_ui.sh",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "typescript": "~5.8.2"
+  }
+}

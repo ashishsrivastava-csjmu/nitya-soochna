@@ -1,0 +1,22 @@
+# runtime data - never commit
+venv/
+node_modules/
+__pycache__/
+*.pyc
+logs/*
+!logs/.gitkeep
+python_backend/settings.json
+python_backend/.credkey
+python_backend/newspapers_state.json
+python_backend/archive.db
+python_backend/clippings/*
+!python_backend/clippings/.gitkeep
+python_backend/reports/*
+!python_backend/reports/.gitkeep
+python_backend/pages/*
+!python_backend/pages/.gitkeep
+python_backend/.cache/
+backup_*/
+port.txt
+.env
+*.log

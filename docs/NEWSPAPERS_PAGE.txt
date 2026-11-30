@@ -1,0 +1,92 @@
+NITYA SOOCHNA - "Newspapers & access" update (v2.3)
+===================================================
+
+What this update adds
+---------------------
+1. A Newspapers & access page in the Admin Portal:  http://<server>:3000/admin/newspapers
+   (opens with the admin password). For every newspaper:
+     - switch it on / off
+     - choose the city edition - paste any page URL of your city's e-paper into the box, press Save,
+       and the app fills the edition fields itself (works for Jagran, Inext, Amar Ujala, Amrit Vichar, Hindustan)
+     - choose the ACCESS mode:
+         Public e-paper            - read as any reader would (Dainik Jagran, Inext, Amrit Vichar)
+         Institution login         - the app signs in with the library's own username & password
+                                     (stored encrypted with Windows DPAPI - never in plain text)
+         Browser session on this PC- the app uses the e-paper login made in Firefox on the server
+                                     (how Hindustan has always worked)
+         Public RSS feed           - Hindustan only: public headlines & summaries from livehindustan.com,
+                                     no login at all (text cards in the PDF with a link to the article)
+     - subscription expiry date, "Test access" button, notes
+   Institution name / city / alerts e-mail at the top.
+
+2. Subscription care:
+     - e-mail reminders 15, 7, 3, 1 days before an expiry date (and on the day)
+     - the morning a subscription paper returns no pages: red status + e-mail alert
+     - automatic catch-up: for the last 3 days, any date a paper was not accessible is re-scanned on the
+       next run and that day's report is rebuilt (not re-mailed)
+     - dashboard status API:  /api/newspapers/status
+
+3. Amar Ujala now sends the library's login cookies (access = Browser session or Institution login).
+   Before this update it was fetched anonymously.
+
+4. Ready for other institutions: all Kanpur-specific values are now settings with Kanpur as the default,
+   so YOUR installation runs exactly as before until you change something on the page.
+
+5. ADD ANOTHER NEWSPAPER (v2.3) - bottom of the Newspapers page:
+     - Newspaper name, edition/city name, access mode, expiry
+     - Page URL pattern: open one page of its e-paper in the browser, copy the address and replace the date and
+       page number with placeholders, e.g.  https://epaper.example.com/{city}/{dd}-{mm}-{yyyy}/page-{page}.jpg
+       Placeholders: {page} {page2} {d} {dd} {m} {mm} {yyyy} {yy} {mon} {Mon} {month} {Month} {city}
+       The address may be the page image itself or the HTML page that shows it.
+     - "Add newspaper and test" lists today's pages and shows a preview of page 1.
+     The paper then joins the daily scan: pages are OCR'd, keywords matched, articles cut out with the layout
+     model (whole page as fallback). It appears in the dashboard, the PDF (own section) and the archive.
+     Tick "remove this newspaper" + Save to delete it.
+   The dashboard now has a "Newspapers & access" button (bottom-right).
+
+6. HINDUSTAN TIMES (English) - built-in, switched OFF by default:
+     On the Newspapers page, tick "Hindustan Times", set the edition slug (lucknow-city, delhi-city, kanpur ...
+     - or paste any page URL of your city's HT e-paper), choose the access mode and press "Test access".
+     HT e-paper is a subscription site: sign in at https://epaper.hindustantimes.com in Firefox on the server PC
+     (access = Browser session on this PC) or enter the library's HT login (access = Institution login).
+     Without a login the site shows only 2 sample pages. The paper then appears on the dashboard, in the PDF
+     and in the archive like the others (English OCR, layout-model clippings).
+     If you had added "Hindustan times" by URL pattern earlier, tick "remove this newspaper" on that entry.
+
+7. KEYWORD-ANCHORED CROPPING : for pages without an article map (Inext, newspapers added on the
+   page, Hindustan Times) where the layout model finds no story, the app now cuts the story around the keyword
+   itself: it grows a rectangle from the matching line until it meets the white space between columns/stories
+   or a printed rule. The whole page is attached only if even that fails. New file: python_backend\anchor_crop.py
+
+Files changed
+-------------
+python_backend\server.py                   (routes, scheduler, edition wiring, feed mode)
+python_backend\newspapers.py               (NEW - configuration, access modes, reminders, admin page)
+python_backend\live_hindustan_scraper.py   (NEW - your RSS adapter, used when Hindustan access = feed)
+python_backend\generic_paper.py            (NEW - reader for newspapers added on the page)
+python_backend\dist\index.html             (dashboard button to the Newspapers page)
+python_backend\amar_ujala_scraper.py       (city configurable, cookies passed through)
+python_backend\amrit_vichar_scraper.py     (city/category configurable)
+
+Install (on the live PC)
+------------------------
+1. Stop.bat  (as administrator)  - or schtasks /End /TN "CSJMU Media Report Service"
+2. Copy the 5 files above over the same files in
+   C:\Users\admin\Desktop\news_auto\CSJMU_MediaReport_v2.0\CSJMU_MediaReport\python_backend\
+   (take Backup.bat first; settings.json is NOT touched)
+3. Start.bat (as administrator)
+4. Open http://172.22.124.100:3000/admin/newspapers  -> enter the admin password
+   - put the subscription expiry dates for Hindustan and Amar Ujala
+   - put the library's alert e-mail in "Alerts e-mail"
+   - press "Test access" on each paper; all five should report pages found
+   - Save
+
+Notes
+-----
+* "Institution login" does a normal username/password form sign-in. Sites that log in by mobile OTP or a
+  pop-up (JavaScript) cannot be automated this way - use "Browser session on this PC" for those.
+* Hindustan feed mode needs the RSS URL of the Kanpur / Uttar Pradesh section from livehindustan.com
+  (open https://www.livehindustan.com/rss in a browser and copy the link). Feed items are website news,
+  not the printed page, so expect fewer and shorter items than the e-paper.
+* The app never reads a subscription e-paper without the institution's own login.
+* Settings live in settings.json under "newspapers"; state (reminders sent, lapses) in newspapers_state.json.

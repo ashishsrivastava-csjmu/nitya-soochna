@@ -1,0 +1,81 @@
+{
+  "email_recipients": [
+    "ashishsrivastava@csjmu.ac.in",
+    "ananya.mlib@gmail.com"
+  ],
+  "whatsapp_recipients": [],
+  "smtp_server": "smtp.gmail.com",
+  "smtp_port": 587,
+  "smtp_user": "library@csjmu.ac.in",
+  "smtp_pass": "",
+  "whatsapp_provider": "none",
+  "schedule_time": "06:30",
+  "scan_editions": "all",
+  "pages_keep_days": 365,
+  "admin_password": "",
+  "branding": {
+    "app_name": "Nitya Soochna",
+    "app_name_hi": "नित्य सूचना",
+    "organisation": "Central Library, CSJM University, Kanpur",
+    "university": "Chhatrapati Shahu Ji Maharaj University, Kanpur",
+    "report_title": "नित्या सूचना - Daily Media Report",
+    "sender_name": "Nitya Soochna - Central Library, CSJMU"
+  },
+  "keywords": {
+    "university_names": [
+      "CSJMU",
+      "CSJM University",
+      "सीएसजेएमयू",
+      "सीएसजेएम",
+      "छत्रपति शाहू जी महाराज विश्वविद्यालय",
+      "छत्रपति शाहूजी महाराज विश्वविद्यालय",
+      "छत्रपति शाहू जी महाराज",
+      "छत्रपति शाहूजी महाराज",
+      "शाहू जी महाराज विश्वविद्यालय",
+      "कानपुर विश्वविद्यालय",
+      "कानपुर विवि",
+      "कानपुर यूनिवर्सिटी",
+      "छशिमवि"
+    ],
+    "people": [
+      "प्रो. विनय कुमार पाठक",
+      "प्रो विनय कुमार पाठक",
+      "विनय कुमार पाठक",
+      "विनय पाठक",
+      "Vinay Pathak"
+    ],
+    "context_words": [
+      "विश्वविद्यालय",
+      "विवि",
+      "यूनिवर्सिटी",
+      "कुलपति",
+      "प्रति कुलपति",
+      "कुलसचिव",
+      "रजिस्ट्रार",
+      "महाविद्यालय",
+      "कॉलेज"
+    ],
+    "ignore_institutions": [
+      "एचबीटीयू",
+      "एच बी टी यू",
+      "HBTU",
+      "हरकोर्ट बटलर",
+      "हर्कोर्ट बटलर",
+      "Harcourt Butler",
+      "तकनीकी विश्वविद्यालय",
+      "सीएसए विवि",
+      "सीएसएविवि",
+      "सीएसए",
+      "चंद्रशेखर आजाद",
+      "चन्द्रशेखर आजाद",
+      "कृषि विश्वविद्यालय",
+      "कृषि एवं प्रौद्योगिकी विश्वविद्यालय",
+      "आईआईटी कानपुर",
+      "IIT Kanpur",
+      "आगरा विश्वविद्यालय",
+      "लखनऊ विश्वविद्यालय"
+    ],
+    "context_words_trigger": false
+  },
+  "newspapers": {}
+}
